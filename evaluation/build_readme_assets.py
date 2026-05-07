@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import argparse
 import csv
+import gc
 from io import BytesIO
 import sys
 
@@ -50,6 +51,7 @@ def main() -> int:
     all_rows: list[dict[str, str | int | float]] = []
     shape_results = []
     for index, (shape_file, reason) in enumerate(HARD_SHAPES):
+        print(f"building_progression shape={shape_file}", flush=True)
         result = build_shape_progression(
             shape_file=shape_file,
             reason=reason,
@@ -64,9 +66,12 @@ def main() -> int:
         )
         all_rows.extend(result["rows"])
         shape_results.append(result)
+        gc.collect()
 
+    print("building_combined_progression", flush=True)
     build_combined_progression(shape_results, output_dir, args.duration_ms)
     write_metrics_csv(output_dir / "hard_surface_progress_metrics.csv", all_rows)
+    print(f"wrote_readme_assets output_dir={output_dir}", flush=True)
     return 0
 
 
@@ -95,6 +100,7 @@ def build_shape_progression(
     states = []
 
     for frame_id, fraction in enumerate(FRACTIONS):
+        print(f"  frame={frame_id} fraction={fraction:.2f}", flush=True)
         n_samples = max(16, int(round(sample_count * fraction)))
         sample_ids = np.unique(np.linspace(0, scenario.points.shape[0] - 1, num=n_samples, dtype=int))
         points = scenario.points[sample_ids]
@@ -151,6 +157,8 @@ def build_shape_progression(
     gif_path = output_dir / f"{shape_name}_progress.gif"
     static_path = output_dir / f"{shape_name}_final_panel.png"
     save_gif(frames, gif_path, duration_ms)
+    if static_path.exists():
+        static_path.unlink()
     frames[-1].save(static_path)
     return {"shape": shape_name, "reason": reason, "states": states, "rows": rows, "gif": gif_path, "static": static_path}
 
@@ -161,7 +169,10 @@ def build_combined_progression(shape_results: list[dict], output_dir: Path, dura
         states = [result["states"][frame_idx] for result in shape_results]
         combined_frames.append(render_combined_frame(states))
     save_gif(combined_frames, output_dir / "hard_surfaces_progress.gif", duration_ms)
-    combined_frames[-1].save(output_dir / "hard_surfaces_final_panel.png")
+    static_path = output_dir / "hard_surfaces_final_panel.png"
+    if static_path.exists():
+        static_path.unlink()
+    combined_frames[-1].save(static_path)
 
 
 def render_shape_frame(state: dict):
@@ -255,8 +266,17 @@ def _draw_overlay(axis, state: dict) -> None:
 
 
 def _draw_segments(axis, segments: torch.Tensor, color: str, linewidth: float, alpha: float) -> None:
-    for (x1, y1), (x2, y2) in segments:
-        axis.plot([x1, x2], [y1, y2], color=color, linewidth=linewidth, alpha=alpha)
+    if segments.numel() == 0:
+        return
+    from matplotlib.collections import LineCollection
+
+    collection = LineCollection(
+        segments.detach().cpu().numpy(),
+        colors=color,
+        linewidths=linewidth,
+        alpha=alpha,
+    )
+    axis.add_collection(collection)
 
 
 def _finish_axis(axis, state: dict) -> None:
@@ -264,7 +284,6 @@ def _finish_axis(axis, state: dict) -> None:
     axis.set_ylim(state["ylim"])
     axis.set_aspect("equal", adjustable="box")
     axis.invert_xaxis()
-    axis.invert_yaxis()
     axis.set_xticks([])
     axis.set_yticks([])
 
@@ -313,18 +332,21 @@ def fig_to_pil(fig):
     buffer = BytesIO()
     fig.savefig(buffer, format="png", dpi=150, bbox_inches="tight")
     buffer.seek(0)
-    return Image.open(buffer).convert("P", palette=Image.Palette.ADAPTIVE)
+    image = Image.open(buffer).convert("RGB").copy()
+    return image.convert("P", palette=Image.Palette.ADAPTIVE)
 
 
 def save_gif(frames, output_path: Path, duration_ms: int) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    if output_path.exists():
+        output_path.unlink()
     frames[0].save(
         output_path,
         save_all=True,
         append_images=frames[1:],
         duration=duration_ms,
         loop=0,
-        optimize=True,
+        optimize=False,
     )
 
 
@@ -337,4 +359,9 @@ def _pyplot():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import os
+
+    exit_code = main()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(exit_code)

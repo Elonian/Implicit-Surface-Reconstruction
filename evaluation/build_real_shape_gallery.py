@@ -65,7 +65,6 @@ def _plot_contour_gallery(rows: list[dict[str, str]], scenarios_dir: Path, outpu
         axis.set_ylim(-1.15, 1.15)
         axis.set_aspect("equal", adjustable="box")
         axis.invert_xaxis()
-        axis.invert_yaxis()
         axis.axis("off")
 
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.98))
@@ -110,8 +109,11 @@ def _plot_metric_dashboard(rows: list[dict[str, str]], output_path: Path) -> Non
 
 
 def _plot_segments(axis, segments: np.ndarray, color: str, linewidth: float, alpha: float) -> None:
-    for (x1, y1), (x2, y2) in segments:
-        axis.plot([x1, x2], [y1, y2], color=color, linewidth=linewidth, alpha=alpha)
+    if segments.size == 0:
+        return
+    from matplotlib.collections import LineCollection
+
+    axis.add_collection(LineCollection(segments, colors=color, linewidths=linewidth, alpha=alpha))
 
 
 def _pyplot():

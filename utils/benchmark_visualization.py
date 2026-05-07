@@ -73,7 +73,6 @@ def plot_scenario_report(
         axis.set_ylim(ylim)
         axis.set_aspect("equal", adjustable="box")
         axis.invert_xaxis()
-        axis.invert_yaxis()
 
     fig.savefig(output, bbox_inches="tight", dpi=170)
     plt.close(fig)
@@ -178,10 +177,14 @@ def _plot_contours(
     xlim: tuple[float, float],
     ylim: tuple[float, float],
 ) -> None:
-    for (x1, y1), (x2, y2) in gt_contour.detach().cpu():
-        axis.plot([x1, x2], [y1, y2], color="black", linewidth=2.2, alpha=0.85)
-    for (x1, y1), (x2, y2) in predicted_contour.detach().cpu():
-        axis.plot([x1, x2], [y1, y2], color="#0072B2", linewidth=1.0, alpha=0.8)
+    from matplotlib.collections import LineCollection
+
+    gt = gt_contour.detach().cpu().numpy()
+    pred = predicted_contour.detach().cpu().numpy()
+    if gt.size:
+        axis.add_collection(LineCollection(gt, colors="black", linewidths=2.2, alpha=0.85))
+    if pred.size:
+        axis.add_collection(LineCollection(pred, colors="#0072B2", linewidths=1.0, alpha=0.8))
     axis.plot([], [], color="black", linewidth=2.2, label="ground truth")
     axis.plot([], [], color="#0072B2", linewidth=1.0, label="reconstructed")
     axis.legend(loc="upper right", fontsize=8)

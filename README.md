@@ -47,40 +47,12 @@ reconstructor.
 This dashboard ranks the extended real-data results by local-band field error
 and compares contour distance, sign agreement, and extracted segment counts.
 
-### Four Hard Cases
+### Static Reconstruction Panels
 
-#### Deer: thin limbs
+![Static Reconstruction Panels](outputs/readme_assets/hard_surfaces_final_panel.png)
 
-![Deer Progress](outputs/readme_assets/deer-1_progress.gif)
-
-Thin appendages are difficult because a small support radius can miss opposing
-sides of a limb until enough samples are present. The local field becomes
-usable early, but the final contour needs dense support to avoid broken or
-shifted limb boundaries.
-
-#### Butterfly: concave wings
-
-![Butterfly Progress](outputs/readme_assets/butterfly-1_progress.gif)
-
-The butterfly has deep concavities and close-by contour branches. The local
-signed field can match the near-boundary sign pattern while still producing a
-larger Hausdorff error when a wing notch is slightly misplaced.
-
-#### Bat: sharp silhouette
-
-![Bat Progress](outputs/readme_assets/bat-1_progress.gif)
-
-The bat silhouette has many corners and high-curvature transitions. The field
-forms quickly, but the contour geometry improves noticeably once samples cover
-the sharp edge changes more uniformly.
-
-#### Elephant: long trunk
-
-![Elephant Progress](outputs/readme_assets/elephant-1_progress.gif)
-
-The elephant curve combines a large body with a long, narrow trunk. Sparse
-samples reconstruct the broad body first; the trunk and small detail stabilize
-later as the support fills in.
+Additional fixed-frame panels show the final oriented samples, signed field, and
+extracted contour quality for the hard real-surface examples.
 
 ## Setup
 
