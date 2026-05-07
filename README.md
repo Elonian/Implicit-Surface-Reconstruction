@@ -85,3 +85,14 @@ ground truth, and writes the same visual diagnostics as the synthetic benchmark.
 ```shell
 python evaluation/benchmark_real_shapes.py --config configs/real_shape_benchmark.yaml
 ```
+
+An extended real-data run over 24 object classes is also available:
+
+```shell
+python evaluation/benchmark_real_shapes.py --config configs/real_shape_benchmark_extended.yaml
+python evaluation/build_real_shape_gallery.py --benchmark-dir outputs/real_shape_benchmark_extended
+```
+
+The extended run writes per-shape reports plus compact overview plots:
+`outputs/real_shape_benchmark_extended/contour_gallery.png` and
+`outputs/real_shape_benchmark_extended/metric_dashboard.png`.

@@ -1,0 +1,52 @@
+2026-05-07 22:13:56 | INFO     | __main__ | real_shape_benchmark_start config_path=configs/real_shape_benchmark_extended.yaml
+2026-05-07 22:13:56 | INFO     | __main__ | data_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/data/real_shapes/json
+2026-05-07 22:13:56 | INFO     | __main__ | log_file=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/real_shape_benchmark_extended/real_shapes_extended.log
+2026-05-07 22:13:57 | INFO     | __main__ | shape_start name=apple-1 points=(900, 2) gt_segments=490
+2026-05-07 22:14:01 | INFO     | __main__ | shape_complete name=apple-1 top90=0.015273 band90=0.005507 hausdorff=0.023725 degree2=1.000000 band_sign=0.987944 segments=500
+2026-05-07 22:14:02 | INFO     | __main__ | shape_start name=bat-1 points=(900, 2) gt_segments=516
+2026-05-07 22:14:06 | INFO     | __main__ | shape_complete name=bat-1 top90=0.133190 band90=0.014204 hausdorff=0.017437 degree2=1.000000 band_sign=0.988182 segments=526
+2026-05-07 22:14:07 | INFO     | __main__ | shape_start name=bird-1 points=(900, 2) gt_segments=448
+2026-05-07 22:14:11 | INFO     | __main__ | shape_complete name=bird-1 top90=0.095928 band90=0.013622 hausdorff=0.016016 degree2=1.000000 band_sign=0.986842 segments=464
+2026-05-07 22:14:11 | INFO     | __main__ | shape_start name=bottle-01 points=(900, 2) gt_segments=280
+2026-05-07 22:14:15 | INFO     | __main__ | shape_complete name=bottle-01 top90=0.025704 band90=0.004488 hausdorff=0.007691 degree2=1.000000 band_sign=0.991276 segments=290
+2026-05-07 22:14:16 | INFO     | __main__ | shape_start name=butterfly-1 points=(900, 2) gt_segments=576
+2026-05-07 22:14:20 | INFO     | __main__ | shape_complete name=butterfly-1 top90=0.088930 band90=0.017116 hausdorff=0.142386 degree2=0.996689 band_sign=0.975874 segments=603
+2026-05-07 22:14:21 | INFO     | __main__ | shape_start name=camel-1 points=(900, 2) gt_segments=638
+2026-05-07 22:14:25 | INFO     | __main__ | shape_complete name=camel-1 top90=0.039309 band90=0.009898 hausdorff=0.016995 degree2=1.000000 band_sign=0.985900 segments=652
+2026-05-07 22:14:25 | INFO     | __main__ | shape_start name=car-01 points=(900, 2) gt_segments=348
+2026-05-07 22:14:29 | INFO     | __main__ | shape_complete name=car-01 top90=0.027202 band90=0.006628 hausdorff=0.006367 degree2=1.000000 band_sign=0.992175 segments=356
+2026-05-07 22:14:30 | INFO     | __main__ | shape_start name=cattle-1 points=(900, 2) gt_segments=558
+2026-05-07 22:14:34 | INFO     | __main__ | shape_complete name=cattle-1 top90=0.059464 band90=0.012916 hausdorff=0.034133 degree2=1.000000 band_sign=0.987359 segments=560
+2026-05-07 22:14:34 | INFO     | __main__ | shape_start name=chopper-01 points=(900, 2) gt_segments=470
+2026-05-07 22:14:39 | INFO     | __main__ | shape_complete name=chopper-01 top90=0.054530 band90=0.012248 hausdorff=0.021683 degree2=1.000000 band_sign=0.977941 segments=492
+2026-05-07 22:14:39 | INFO     | __main__ | shape_start name=crown-1 points=(900, 2) gt_segments=662
+2026-05-07 22:14:44 | INFO     | __main__ | shape_complete name=crown-1 top90=0.051697 band90=0.011812 hausdorff=0.021611 degree2=1.000000 band_sign=0.982019 segments=684
+2026-05-07 22:14:44 | INFO     | __main__ | shape_start name=deer-1 points=(900, 2) gt_segments=856
+2026-05-07 22:14:49 | INFO     | __main__ | shape_complete name=deer-1 top90=0.241406 band90=0.020815 hausdorff=0.022591 degree2=1.000000 band_sign=0.978129 segments=882
+2026-05-07 22:14:49 | INFO     | __main__ | shape_start name=dog-1 points=(900, 2) gt_segments=462
+2026-05-07 22:14:54 | INFO     | __main__ | shape_complete name=dog-1 top90=0.130308 band90=0.012499 hausdorff=0.028703 degree2=1.000000 band_sign=0.983070 segments=486
+2026-05-07 22:14:54 | INFO     | __main__ | shape_start name=elephant-1 points=(900, 2) gt_segments=736
+2026-05-07 22:14:58 | INFO     | __main__ | shape_complete name=elephant-1 top90=0.044496 band90=0.013743 hausdorff=0.027188 degree2=1.000000 band_sign=0.981249 segments=760
+2026-05-07 22:14:59 | INFO     | __main__ | shape_start name=fish-1 points=(900, 2) gt_segments=428
+2026-05-07 22:15:03 | INFO     | __main__ | shape_complete name=fish-1 top90=0.050664 band90=0.007871 hausdorff=0.022404 degree2=1.000000 band_sign=0.987297 segments=438
+2026-05-07 22:15:04 | INFO     | __main__ | shape_start name=fork-1 points=(900, 2) gt_segments=500
+2026-05-07 22:15:08 | INFO     | __main__ | shape_complete name=fork-1 top90=0.059363 band90=0.013257 hausdorff=0.018305 degree2=1.000000 band_sign=0.974722 segments=516
+2026-05-07 22:15:08 | INFO     | __main__ | shape_start name=guitar-1 points=(900, 2) gt_segments=330
+2026-05-07 22:15:12 | INFO     | __main__ | shape_complete name=guitar-1 top90=0.011212 band90=0.003338 hausdorff=0.006495 degree2=1.000000 band_sign=0.992461 segments=336
+2026-05-07 22:15:12 | INFO     | __main__ | shape_start name=hammer-1 points=(900, 2) gt_segments=356
+2026-05-07 22:15:16 | INFO     | __main__ | shape_complete name=hammer-1 top90=0.028192 band90=0.007171 hausdorff=0.010789 degree2=1.000000 band_sign=0.990701 segments=366
+2026-05-07 22:15:17 | INFO     | __main__ | shape_start name=horse-1 points=(900, 2) gt_segments=698
+2026-05-07 22:15:21 | INFO     | __main__ | shape_complete name=horse-1 top90=0.100478 band90=0.013606 hausdorff=0.026375 degree2=1.000000 band_sign=0.977797 segments=714
+2026-05-07 22:15:22 | INFO     | __main__ | shape_start name=key-1 points=(900, 2) gt_segments=326
+2026-05-07 22:15:26 | INFO     | __main__ | shape_complete name=key-1 top90=0.034573 band90=0.004826 hausdorff=0.007049 degree2=1.000000 band_sign=0.994997 segments=330
+2026-05-07 22:15:26 | INFO     | __main__ | shape_start name=shoe-1 points=(900, 2) gt_segments=334
+2026-05-07 22:15:30 | INFO     | __main__ | shape_complete name=shoe-1 top90=0.009217 band90=0.002648 hausdorff=0.011011 degree2=1.000000 band_sign=0.994249 segments=334
+2026-05-07 22:15:31 | INFO     | __main__ | shape_start name=spoon-1 points=(900, 2) gt_segments=412
+2026-05-07 22:15:35 | INFO     | __main__ | shape_complete name=spoon-1 top90=0.010588 band90=0.003619 hausdorff=0.007507 degree2=1.000000 band_sign=0.994521 segments=416
+2026-05-07 22:15:36 | INFO     | __main__ | shape_start name=tree-1 points=(900, 2) gt_segments=420
+2026-05-07 22:15:40 | INFO     | __main__ | shape_complete name=tree-1 top90=0.100012 band90=0.011959 hausdorff=0.012061 degree2=1.000000 band_sign=0.989677 segments=440
+2026-05-07 22:15:40 | INFO     | __main__ | shape_start name=turtle-1 points=(900, 2) gt_segments=434
+2026-05-07 22:15:44 | INFO     | __main__ | shape_complete name=turtle-1 top90=0.053262 band90=0.007819 hausdorff=0.014481 degree2=1.000000 band_sign=0.990505 segments=440
+2026-05-07 22:15:45 | INFO     | __main__ | shape_start name=watch-1 points=(900, 2) gt_segments=284
+2026-05-07 22:15:49 | INFO     | __main__ | shape_complete name=watch-1 top90=0.043988 band90=0.005392 hausdorff=0.007962 degree2=1.000000 band_sign=0.993421 segments=292
+2026-05-07 22:15:50 | INFO     | __main__ | real_shape_benchmark_complete output_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/real_shape_benchmark_extended shapes=24

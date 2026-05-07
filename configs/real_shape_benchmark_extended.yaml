@@ -1,0 +1,50 @@
+paths:
+  data_dir: data/real_shapes/json
+  output_dir: outputs/real_shape_benchmark_extended
+
+benchmark:
+  shape_files:
+    - apple-1.json
+    - bat-1.json
+    - bird-1.json
+    - bottle-01.json
+    - butterfly-1.json
+    - camel-1.json
+    - car-01.json
+    - cattle-1.json
+    - chopper-01.json
+    - crown-1.json
+    - deer-1.json
+    - dog-1.json
+    - elephant-1.json
+    - fish-1.json
+    - fork-1.json
+    - guitar-1.json
+    - hammer-1.json
+    - horse-1.json
+    - key-1.json
+    - shoe-1.json
+    - spoon-1.json
+    - tree-1.json
+    - turtle-1.json
+    - watch-1.json
+  eps: 0.04
+  level: 0.0
+  grid_shape: [160, 160]
+  chunk_size: 4096
+  sample_count: 900
+  seed: 479
+  contour_support_radius: 0.12
+
+runtime:
+  device: cpu
+
+visualization:
+  save_plots: true
+
+logging:
+  level: INFO
+  log_to_console: true
+  log_to_file: true
+  file_name: real_shapes_extended.log
+  file_mode: w
