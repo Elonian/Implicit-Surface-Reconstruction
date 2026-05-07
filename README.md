@@ -295,19 +295,3 @@ forms:
 The field error usually improves steadily as support gets denser. Hausdorff
 distance can be less monotonic on highly concave shapes because one small
 topological or notch error dominates the maximum contour distance.
-
-## Project Layout
-
-- `configs/`: YAML configurations for provided-data, synthetic, and real-shape runs.
-- `src/`: core data loading, IMLS, grid, Marching Squares, reconstruction, and metrics.
-- `evaluation/`: runnable benchmark and report-asset scripts.
-- `modules/experiment.py`: provided-data experiment orchestration.
-- `utils/`: plotting, logging, and summary visualization helpers.
-- `outputs/`: generated arrays, reports, metrics, PNGs, and GIFs.
-- `data/`: provided data and downloaded real-shape JSON curves.
-- `works/`: original notebook repository snapshot.
-
-## References
-
-- 2D Shape Structure Dataset: `https://2dshapesstructure.github.io/`
-- Dataset JSON repository: `https://github.com/2dshapesstructure/dataset-processing`
