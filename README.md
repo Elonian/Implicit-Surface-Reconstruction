@@ -209,10 +209,11 @@ unsupported IMLS extrapolation is not counted as real geometry.
 The scalar field metric is the sorted absolute error at a high percentile:
 
 ```math
-E_{90} =
-\operatorname{quantile}_{0.90}
-\left(|f_{\text{pred}}(\mathbf{x}) - f_{\text{gt}}(\mathbf{x})|\right).
+E_{90} = Q_{0.90}(|f_p(\mathbf{x}) - f_g(\mathbf{x})|).
 ```
+
+Here `Q_0.90` is the 90th percentile, `f_p` is the predicted field, and `f_g`
+is the ground-truth field.
 
 The real benchmark also reports the same quantity inside the local support band,
 which is more meaningful for IMLS because the method is local:
