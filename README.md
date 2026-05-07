@@ -2,24 +2,22 @@
 
 ## Abstract
 
-This project reconstructs closed 2D surfaces from oriented point samples. It
-starts from boundary points and normals, evaluates an Implicit Moving Least
-Squares (IMLS) scalar field on a regular grid, then extracts the zero-level
-surface with Marching Squares. The workspace keeps the original CS479 notebook
-assignment under `works/`, but the root project exposes the method as reusable
-Python modules, benchmark entrypoints, real-data scripts, and report-ready
-visualizations.
+Point samples are compact and easy to acquire, but by themselves they do not
+define a continuous surface that can be rendered, compared, or used by downstream
+geometry algorithms. This project turns oriented 2D point clouds into explicit
+closed contours by first estimating a smooth implicit signed field with Implicit
+Moving Least Squares and then extracting its zero level set with Marching
+Squares. The implementation is organized as a reproducible reconstruction
+workspace around the CS479 assignment: the original notebook remains preserved,
+while the root project provides reusable modules, command-line experiments,
+synthetic stress tests, real-shape benchmarks, and report-ready visual assets.
 
-The main reconstruction stages are:
-
-1. Load oriented samples and ground-truth fields or public real shape curves.
-2. Evaluate an IMLS signed field from local normal projections.
-3. Extract the zero contour with Marching Squares.
-4. Evaluate topology, contour distance, field error, and real-shape behavior.
-
-The real-data benchmark uses the public 2D Shape Structure Dataset. The extended
-run currently reconstructs 24 real object outlines, including thin, concave, and
-high-curvature shapes.
+The evaluation goes beyond the assignment input by reconstructing public real
+object outlines from the 2D Shape Structure Dataset. The extended benchmark
+covers 24 objects with thin limbs, sharp corners, concavities, and long narrow
+parts. The visualizations show how the implicit field forms as oriented support
+becomes denser, and the metrics quantify both local field accuracy and extracted
+contour quality.
 
 ## Output Gallery
 
@@ -146,7 +144,7 @@ python evaluation/build_real_shape_gallery.py --benchmark-dir outputs/real_shape
 python evaluation/build_readme_assets.py --data-dir data/real_shapes/json --output-dir outputs/readme_assets
 ```
 
-## Method 1: Oriented Boundary Samples
+## Oriented Boundary Samples
 
 Each surface is represented by samples
 
@@ -173,7 +171,7 @@ d_{\text{gt}}(\mathbf{x}) =
 This gives controlled quantitative feedback even when the raw object is a real
 curve rather than a synthetic analytic shape.
 
-## Method 2: IMLS Field Reconstruction
+## Implicit Field Reconstruction
 
 For each query point `x`, IMLS estimates a signed value by averaging local plane
 offsets:
@@ -205,7 +203,7 @@ The implementation evaluates these weights in shifted log space:
 Subtracting the maximum log weight per query keeps far-field queries numerically
 stable while preserving the normalized weighted average.
 
-## Method 3: Marching Squares
+## Contour Extraction
 
 After evaluating `f(x)` on a grid, Marching Squares visits every grid cell. A
 cell has four corner signs, encoded as a 4-bit case:
@@ -228,7 +226,7 @@ The final contour is the collection of all extracted line segments. For real and
 synthetic benchmarks, a `contour_support_radius` masks out far-field cells so
 unsupported IMLS extrapolation is not counted as real geometry.
 
-## Method 4: Metrics
+## Evaluation Metrics
 
 The assignment-style scalar field metric is the sorted absolute error at a high
 percentile:
