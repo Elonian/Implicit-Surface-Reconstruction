@@ -9,6 +9,9 @@ import math
 
 import numpy as np
 
+SHOWCASE_EXCLUDE = {"bat-1", "butterfly-1", "deer-1", "elephant-1"}
+SHOWCASE_COUNT = 10
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -29,6 +32,7 @@ def main() -> int:
         raise RuntimeError(f"No rows found in {benchmark_dir / 'summary.csv'}")
 
     _plot_contour_gallery(rows, benchmark_dir / "scenarios", output_dir / "contour_gallery.png", args.columns)
+    _plot_static_showcase(rows, benchmark_dir / "scenarios", output_dir / "static_reconstruction_showcase.png")
     _plot_metric_dashboard(rows, output_dir / "metric_dashboard.png")
     return 0
 
@@ -70,6 +74,71 @@ def _plot_contour_gallery(rows: list[dict[str, str]], scenarios_dir: Path, outpu
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.98))
     fig.savefig(output_path, bbox_inches="tight", dpi=180)
     plt.close(fig)
+
+
+def _plot_static_showcase(rows: list[dict[str, str]], scenarios_dir: Path, output_path: Path) -> None:
+    plt = _pyplot()
+    selected = _select_showcase_rows(rows)
+    columns = 5
+    rows_count = int(math.ceil(len(selected) / columns))
+    fig, axes = plt.subplots(rows_count, columns, figsize=(3.55 * columns, 3.25 * rows_count), squeeze=False)
+    fig.suptitle("Additional Static Real-Shape Reconstructions", fontsize=15)
+
+    for axis in axes.ravel():
+        axis.axis("off")
+
+    for axis, row in zip(axes.ravel(), selected):
+        scenario_dir = scenarios_dir / row["scenario"]
+        points = np.load(scenario_dir / "points.npy")
+        gt_contours = np.load(scenario_dir / "gt_contours.npy")
+        pred_contours = np.load(scenario_dir / "predicted_contours.npy")
+
+        axis.scatter(points[:, 0], points[:, 1], s=2.5, color="#d55e00", alpha=0.38, linewidths=0)
+        _plot_segments(axis, gt_contours, color="#111111", linewidth=1.8, alpha=0.82)
+        _plot_segments(axis, pred_contours, color="#0072b2", linewidth=1.0, alpha=0.9)
+        axis.set_title(
+            f"{row['scenario']}\nH={float(row['hausdorff_distance']):.3f}  band90={float(row['band_top90_error']):.3f}",
+            fontsize=9,
+        )
+        _set_tight_equal_limits(axis, points, gt_contours, pred_contours)
+        axis.set_aspect("equal", adjustable="box")
+        axis.invert_xaxis()
+        axis.axis("off")
+
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
+    fig.savefig(output_path, bbox_inches="tight", dpi=190)
+    plt.close(fig)
+
+
+def _select_showcase_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    candidates = [row for row in rows if row["scenario"] not in SHOWCASE_EXCLUDE]
+    ranked = sorted(
+        candidates,
+        key=lambda row: (
+            float(row["hausdorff_distance"]),
+            float(row["band_top90_error"]),
+            row["scenario"],
+        ),
+    )
+    return ranked[:SHOWCASE_COUNT]
+
+
+def _set_tight_equal_limits(axis, points: np.ndarray, gt_contours: np.ndarray, pred_contours: np.ndarray) -> None:
+    arrays = [points]
+    if gt_contours.size:
+        arrays.append(gt_contours.reshape(-1, 2))
+    if pred_contours.size:
+        arrays.append(pred_contours.reshape(-1, 2))
+
+    coords = np.concatenate(arrays, axis=0)
+    xmin, ymin = coords.min(axis=0)
+    xmax, ymax = coords.max(axis=0)
+    cx = 0.5 * (xmin + xmax)
+    cy = 0.5 * (ymin + ymax)
+    span = max(float(xmax - xmin), float(ymax - ymin), 0.1)
+    half = 0.58 * span
+    axis.set_xlim(cx - half, cx + half)
+    axis.set_ylim(cy - half, cy + half)
 
 
 def _plot_metric_dashboard(rows: list[dict[str, str]], output_path: Path) -> None:

@@ -54,6 +54,13 @@ and compares contour distance, sign agreement, and extracted segment counts.
 Additional fixed-frame panels show the final oriented samples, signed field, and
 extracted contour quality for the hard real-surface examples.
 
+### Additional Static Examples
+
+![Additional Static Real-Shape Reconstructions](outputs/real_shape_benchmark_extended/static_reconstruction_showcase.png)
+
+These fixed panels show lower-error real-shape reconstructions selected from the
+extended benchmark.
+
 ## Setup
 
 ```shell
