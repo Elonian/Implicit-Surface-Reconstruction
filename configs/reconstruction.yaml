@@ -1,0 +1,27 @@
+paths:
+  data_dir: data
+  output_dir: outputs/reconstruction
+
+reconstruction:
+  eps: 0.01
+  level: 0.0
+  xlim: [0.0, 3.2]
+  ylim: [0.0, 1.8]
+  grid_shape: [90, 160]
+  chunk_size: 4096
+
+runtime:
+  device: cpu
+
+visualization:
+  save_plots: true
+
+metrics:
+  top_percentile: 0.9
+
+logging:
+  level: INFO
+  log_to_console: true
+  log_to_file: true
+  file_name: run.log
+  file_mode: w

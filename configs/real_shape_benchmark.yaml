@@ -1,0 +1,31 @@
+paths:
+  data_dir: data/real_shapes/json
+  output_dir: outputs/real_shape_benchmark
+
+benchmark:
+  shape_files:
+    - Bone-1.json
+    - Heart-1.json
+    - hammer-1.json
+    - car-01.json
+    - guitar-1.json
+  eps: 0.04
+  level: 0.0
+  grid_shape: [160, 160]
+  chunk_size: 4096
+  sample_count: 900
+  seed: 479
+  contour_support_radius: 0.12
+
+runtime:
+  device: cpu
+
+visualization:
+  save_plots: true
+
+logging:
+  level: INFO
+  log_to_console: true
+  log_to_file: true
+  file_name: real_shapes.log
+  file_mode: w

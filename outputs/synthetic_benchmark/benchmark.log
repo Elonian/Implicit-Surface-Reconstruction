@@ -1,0 +1,16 @@
+2026-05-07 21:38:52 | INFO     | __main__ | synthetic_benchmark_start config_path=configs/synthetic_benchmark.yaml
+2026-05-07 21:38:52 | INFO     | __main__ | log_file=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/synthetic_benchmark/benchmark.log
+2026-05-07 21:38:55 | INFO     | __main__ | scenario_start name=circle_clean description=Dense, uniformly sampled circle baseline. points=(900, 2) gt_segments=360
+2026-05-07 21:39:03 | INFO     | __main__ | scenario_complete name=circle_clean top90=0.000498 top95=0.000498 hausdorff=0.000498 degree2=1.000000 sign=0.999714 segments=360
+2026-05-07 21:39:06 | INFO     | __main__ | scenario_start name=two_components description=Two disconnected components with different radii. points=(900, 2) gt_segments=378
+2026-05-07 21:39:12 | INFO     | __main__ | scenario_complete name=two_components top90=0.001149 top95=0.001162 hausdorff=0.001157 degree2=1.000000 sign=0.999214 segments=380
+2026-05-07 21:39:12 | INFO     | __main__ | scenario_start name=sharp_star description=Sharp concave star polygon with corner discontinuities. points=(900, 2) gt_segments=492
+2026-05-07 21:39:22 | INFO     | __main__ | scenario_complete name=sharp_star top90=0.353180 top95=0.544355 hausdorff=0.015926 degree2=1.000000 sign=0.917286 segments=510
+2026-05-07 21:39:27 | INFO     | __main__ | scenario_start name=noisy_ellipse description=Ellipse with point jitter and perturbed normals. points=(900, 2) gt_segments=370
+2026-05-07 21:39:32 | INFO     | __main__ | scenario_complete name=noisy_ellipse top90=0.043044 top95=0.057313 hausdorff=0.008697 degree2=1.000000 sign=0.998393 segments=374
+2026-05-07 21:39:35 | INFO     | __main__ | scenario_start name=density_bias description=Circle with intentionally non-uniform sample density. points=(900, 2) gt_segments=360
+2026-05-07 21:39:40 | INFO     | __main__ | scenario_complete name=density_bias top90=0.000581 top95=0.000613 hausdorff=0.000591 degree2=1.000000 sign=0.999714 segments=360
+2026-05-07 21:39:41 | INFO     | __main__ | saved_summary_json=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/synthetic_benchmark/summary.json
+2026-05-07 21:39:41 | INFO     | __main__ | saved_summary_csv=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/synthetic_benchmark/summary.csv
+2026-05-07 21:39:41 | INFO     | __main__ | saved_summary_plot=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/synthetic_benchmark/summary.png
+2026-05-07 21:39:41 | INFO     | __main__ | synthetic_benchmark_complete output_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/synthetic_benchmark scenarios=5

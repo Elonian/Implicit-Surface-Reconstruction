@@ -1,0 +1,30 @@
+paths:
+  output_dir: outputs/synthetic_benchmark
+
+benchmark:
+  scenarios:
+    - circle_clean
+    - two_components
+    - sharp_star
+    - noisy_ellipse
+    - density_bias
+  eps: 0.035
+  level: 0.0
+  grid_shape: [140, 200]
+  chunk_size: 4096
+  sample_count: 900
+  seed: 479
+  contour_support_radius: 0.105
+
+runtime:
+  device: cpu
+
+visualization:
+  save_plots: true
+
+logging:
+  level: INFO
+  log_to_console: true
+  log_to_file: true
+  file_name: benchmark.log
+  file_mode: w

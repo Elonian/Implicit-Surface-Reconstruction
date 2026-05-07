@@ -1,0 +1,22 @@
+2026-05-07 21:38:03 | INFO     | __main__ | config_path=configs/reconstruction.yaml
+2026-05-07 21:38:03 | INFO     | __main__ | log_file=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction/run.log
+2026-05-07 21:38:03 | INFO     | modules.experiment | experiment_start
+2026-05-07 21:38:03 | INFO     | modules.experiment | data_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/data
+2026-05-07 21:38:03 | INFO     | modules.experiment | output_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction
+2026-05-07 21:38:03 | INFO     | modules.experiment | reconstruction_config eps=0.01 level=0.0 xlim=(0.0, 3.2) ylim=(0.0, 1.8) grid_shape=(90, 160) chunk_size=4096
+2026-05-07 21:38:03 | INFO     | modules.experiment | loaded_data points_shape=(1200, 2) normals_shape=(1200, 2) gt_values_shape=(90, 160) gt_contour_shape=(414, 2, 2) device=cpu
+2026-05-07 21:38:03 | INFO     | modules.experiment | reconstruction_running
+2026-05-07 21:38:06 | INFO     | modules.experiment | reconstruction_complete scalar_grid_shape=(90, 160) contour_segments=1866
+2026-05-07 21:38:07 | INFO     | modules.experiment | metrics top_error=0.012131 hausdorff_distance=0.034139 degree2_ratio=1.000000 segment_count=1866
+2026-05-07 21:38:07 | INFO     | modules.experiment | saved_array path=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction/implicit_values.npy shape=(90, 160)
+2026-05-07 21:38:07 | INFO     | modules.experiment | saved_array path=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction/contours.npy shape=(1866, 2, 2)
+2026-05-07 21:38:12 | INFO     | modules.experiment | saved_plot path=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction/points_normals.png
+2026-05-07 21:38:12 | INFO     | modules.experiment | saved_plot path=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction/implicit_field.png
+2026-05-07 21:38:12 | INFO     | modules.experiment | saved_plot path=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction/contours.png
+2026-05-07 21:38:12 | INFO     | modules.experiment | experiment_complete
+2026-05-07 21:38:12 | INFO     | __main__ | summary config=configs/reconstruction.yaml
+2026-05-07 21:38:12 | INFO     | __main__ | summary top90_error=0.012131
+2026-05-07 21:38:12 | INFO     | __main__ | summary hausdorff_distance=0.034139
+2026-05-07 21:38:12 | INFO     | __main__ | summary degree2_ratio=1.000000
+2026-05-07 21:38:12 | INFO     | __main__ | summary segments=1866
+2026-05-07 21:38:12 | INFO     | __main__ | summary saved_outputs=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/reconstruction
