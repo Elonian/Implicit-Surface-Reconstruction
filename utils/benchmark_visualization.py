@@ -72,6 +72,7 @@ def plot_scenario_report(
         axis.set_xlim(xlim)
         axis.set_ylim(ylim)
         axis.set_aspect("equal", adjustable="box")
+        axis.invert_xaxis()
         axis.invert_yaxis()
 
     fig.savefig(output, bbox_inches="tight", dpi=170)

@@ -8,11 +8,11 @@ geometry algorithms. This project turns oriented 2D point clouds into explicit
 closed contours by first estimating a smooth implicit signed field with Implicit
 Moving Least Squares and then extracting its zero level set with Marching
 Squares. The implementation is organized as a reproducible reconstruction
-workspace around the CS479 assignment: the original notebook remains preserved,
-while the root project provides reusable modules, command-line experiments,
-synthetic stress tests, real-shape benchmarks, and report-ready visual assets.
+workspace: the original notebook remains preserved, while the root project
+provides reusable modules, command-line experiments, synthetic stress tests,
+real-shape benchmarks, and report-ready visual assets.
 
-The evaluation goes beyond the assignment input by reconstructing public real
+The evaluation goes beyond the provided input by reconstructing public real
 object outlines from the 2D Shape Structure Dataset. The extended benchmark
 covers 24 objects with thin limbs, sharp corners, concavities, and long narrow
 parts. The visualizations show how the implicit field forms as oriented support
@@ -102,8 +102,8 @@ Core dependencies:
 
 ```text
 data/
-  input.pkl                 # assignment oriented points and normals
-  gt.pkl                    # assignment scalar field and contour
+  input.pkl                 # provided oriented points and normals
+  gt.pkl                    # provided scalar field and contour
   real_shapes/
     extended_manifest.json  # real-shape source and selected file list
     json/
@@ -112,13 +112,12 @@ data/
       ...
 ```
 
-The original assignment snapshot is preserved at
-`works/CS479-Assignment-MLS-MS/`. The completed root notebook is
-`main.ipynb`.
+The original notebook snapshot is preserved under `works/`. The completed root
+notebook is `main.ipynb`.
 
 ## Execution Order
 
-Run the assignment reconstruction:
+Run the provided-data reconstruction:
 
 ```shell
 python evaluation/evaluate.py --config configs/reconstruction.yaml
@@ -153,7 +152,7 @@ Each surface is represented by samples
 ```
 
 where `p_i in R^2` is a boundary point and `n_i` is its outward normal. For the
-assignment data, these come from `input.pkl`. For the real-shape benchmark, the
+provided data, these come from `input.pkl`. For the real-shape benchmark, the
 JSON boundary curve is normalized, uniformly resampled, and converted into
 oriented samples.
 
@@ -228,8 +227,7 @@ unsupported IMLS extrapolation is not counted as real geometry.
 
 ## Evaluation Metrics
 
-The assignment-style scalar field metric is the sorted absolute error at a high
-percentile:
+The scalar field metric is the sorted absolute error at a high percentile:
 
 ```math
 E_{90} =
@@ -321,17 +319,16 @@ topological or notch error dominates the maximum contour distance.
 
 ## Project Layout
 
-- `configs/`: YAML configurations for assignment, synthetic, and real-shape runs.
+- `configs/`: YAML configurations for provided-data, synthetic, and real-shape runs.
 - `src/`: core data loading, IMLS, grid, Marching Squares, reconstruction, and metrics.
 - `evaluation/`: runnable benchmark and report-asset scripts.
-- `modules/experiment.py`: assignment-style experiment orchestration.
+- `modules/experiment.py`: provided-data experiment orchestration.
 - `utils/`: plotting, logging, and summary visualization helpers.
 - `outputs/`: generated arrays, reports, metrics, PNGs, and GIFs.
-- `data/`: assignment data and downloaded real-shape JSON curves.
-- `works/CS479-Assignment-MLS-MS/`: original assignment repository snapshot.
+- `data/`: provided data and downloaded real-shape JSON curves.
+- `works/`: original notebook repository snapshot.
 
 ## References
 
 - 2D Shape Structure Dataset: `https://2dshapesstructure.github.io/`
 - Dataset JSON repository: `https://github.com/2dshapesstructure/dataset-processing`
-- CS479 assignment snapshot: `works/CS479-Assignment-MLS-MS/README.md`

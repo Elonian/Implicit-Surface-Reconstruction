@@ -263,6 +263,7 @@ def _finish_axis(axis, state: dict) -> None:
     axis.set_xlim(state["xlim"])
     axis.set_ylim(state["ylim"])
     axis.set_aspect("equal", adjustable="box")
+    axis.invert_xaxis()
     axis.invert_yaxis()
     axis.set_xticks([])
     axis.set_yticks([])

@@ -64,6 +64,7 @@ def _plot_contour_gallery(rows: list[dict[str, str]], scenarios_dir: Path, outpu
         axis.set_xlim(-1.15, 1.15)
         axis.set_ylim(-1.15, 1.15)
         axis.set_aspect("equal", adjustable="box")
+        axis.invert_xaxis()
         axis.invert_yaxis()
         axis.axis("off")
 
