@@ -127,7 +127,7 @@ python evaluation/build_readme_assets.py --data-dir data/real_shapes/json --outp
 Each surface is represented by samples
 
 ```math
-\mathcal{P} = \{(\mathbf{p}_i, \mathbf{n}_i)\}_{i=1}^{N},
+P = \{(p_i, n_i)\}_{i=1}^{N}
 ```
 
 where `p_i in R^2` is a boundary point and `n_i` is its outward normal. For the
@@ -139,11 +139,11 @@ The real-shape benchmark also builds a polygon signed-distance field used only
 for evaluation:
 
 ```math
-d_{\text{gt}}(\mathbf{x}) =
-\begin{cases}
--\min_{\mathbf{y}\in\partial\Omega}\|\mathbf{x}-\mathbf{y}\|_2, & \mathbf{x}\in\Omega, \\
-\min_{\mathbf{y}\in\partial\Omega}\|\mathbf{x}-\mathbf{y}\|_2, & \mathbf{x}\notin\Omega.
-\end{cases}
+d_g(x) = -min_y ||x-y||_2  if x is inside the polygon
+```
+
+```math
+d_g(x) =  min_y ||x-y||_2  if x is outside the polygon
 ```
 
 This gives controlled quantitative feedback even when the raw object is a real
@@ -155,17 +155,13 @@ For each query point `x`, IMLS estimates a signed value by averaging local plane
 offsets:
 
 ```math
-f(\mathbf{x}) =
-\frac{\sum_i w_i(\mathbf{x})\,(\mathbf{x}-\mathbf{p}_i)^\top \mathbf{n}_i}
-     {\sum_i w_i(\mathbf{x})}.
+f(x) = \frac{\sum_i w_i(x) ((x-p_i) \cdot n_i)}{\sum_i w_i(x)}
 ```
 
 The weight for sample `i` is
 
 ```math
-w_i(\mathbf{x}) =
-\frac{1}{k_i}
-\exp\left(-\frac{\|\mathbf{x}-\mathbf{p}_i\|_2^2}{\epsilon^2}\right),
+w_i(x) = \frac{1}{k_i} exp(-||x-p_i||_2^2 / epsilon^2)
 ```
 
 where `epsilon` controls local support and `k_i` is the number of neighboring
@@ -175,7 +171,7 @@ has locally dense samples.
 The implementation evaluates these weights in shifted log space:
 
 ```math
-\log w_i = -\|\mathbf{x}-\mathbf{p}_i\|_2^2/\epsilon^2 - \log k_i.
+log(w_i) = -||x-p_i||_2^2 / epsilon^2 - log(k_i)
 ```
 
 Subtracting the maximum log weight per query keeps far-field queries numerically
@@ -188,16 +184,18 @@ cell has four corner signs, encoded as a 4-bit case:
 
 ```math
 c =
-\sum_{j=0}^{3} 2^j \mathbf{1}\{F_j > \ell\},
+\sum_{j=0}^{3} 2^j I(F_j > level)
 ```
 
 where `ell = 0` is the iso-level. The lookup table maps each case to one or two
 intersected edge pairs. Each edge intersection is linearly interpolated:
 
 ```math
-\alpha = \frac{\ell - F_a}{F_b - F_a},
-\qquad
-\mathbf{q} = \mathbf{x}_a + \alpha(\mathbf{x}_b-\mathbf{x}_a).
+alpha = \frac{level - F_a}{F_b - F_a}
+```
+
+```math
+q = x_a + alpha (x_b - x_a)
 ```
 
 The final contour is the collection of all extracted line segments. For real and
@@ -209,7 +207,7 @@ unsupported IMLS extrapolation is not counted as real geometry.
 The scalar field metric is the sorted absolute error at a high percentile:
 
 ```math
-E_{90} = Q_{0.90}(|f_p(\mathbf{x}) - f_g(\mathbf{x})|).
+E_{90} = Q_{0.90}(|f_p(x) - f_g(x)|)
 ```
 
 Here `Q_0.90` is the 90th percentile, `f_p` is the predicted field, and `f_g`
@@ -219,17 +217,14 @@ The real benchmark also reports the same quantity inside the local support band,
 which is more meaningful for IMLS because the method is local:
 
 ```math
-B = \{\mathbf{x}: \min_i\|\mathbf{x}-\mathbf{p}_i\|_2 \le r\}.
+B = \{x : min_i ||x-p_i||_2 <= r\}
 ```
 
 Contour geometry is measured with a symmetric segment-based Hausdorff distance:
 
 ```math
 H(A,B) =
-\max \left(
-\max_{a\in A}\min_{b\in B} d(a,b),
-\max_{b\in B}\min_{a\in A} d(b,a)
-\right).
+max(max_{a in A} min_{b in B} d(a,b), max_{b in B} min_{a in A} d(b,a))
 ```
 
 Topology is summarized with the degree-2 vertex ratio. A clean closed contour
@@ -237,7 +232,7 @@ should have most vertices connected to exactly two contour segments.
 
 ## Current Results
 
-### Assignment Data
+### Provided Data
 
 | Output | Value |
 | --- | ---: |
