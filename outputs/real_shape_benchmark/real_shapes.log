@@ -1,14 +1,14 @@
-2026-05-07 21:38:19 | INFO     | __main__ | real_shape_benchmark_start config_path=configs/real_shape_benchmark.yaml
-2026-05-07 21:38:19 | INFO     | __main__ | data_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/data/real_shapes/json
-2026-05-07 21:38:19 | INFO     | __main__ | log_file=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/real_shape_benchmark/real_shapes.log
-2026-05-07 21:38:19 | INFO     | __main__ | shape_start name=Bone-1 points=(900, 2) gt_segments=428
-2026-05-07 21:38:25 | INFO     | __main__ | shape_complete name=Bone-1 top90=0.062755 band90=0.007621 hausdorff=0.008688 degree2=1.000000 band_sign=0.991672 segments=436
-2026-05-07 21:38:25 | INFO     | __main__ | shape_start name=Heart-1 points=(900, 2) gt_segments=460
-2026-05-07 21:38:30 | INFO     | __main__ | shape_complete name=Heart-1 top90=0.003180 band90=0.001706 hausdorff=0.011593 degree2=1.000000 band_sign=0.995973 segments=462
-2026-05-07 21:38:30 | INFO     | __main__ | shape_start name=hammer-1 points=(900, 2) gt_segments=356
-2026-05-07 21:38:36 | INFO     | __main__ | shape_complete name=hammer-1 top90=0.028192 band90=0.007171 hausdorff=0.010789 degree2=1.000000 band_sign=0.990701 segments=366
-2026-05-07 21:38:36 | INFO     | __main__ | shape_start name=car-01 points=(900, 2) gt_segments=348
-2026-05-07 21:38:40 | INFO     | __main__ | shape_complete name=car-01 top90=0.027202 band90=0.006628 hausdorff=0.006367 degree2=1.000000 band_sign=0.992175 segments=356
-2026-05-07 21:38:41 | INFO     | __main__ | shape_start name=guitar-1 points=(900, 2) gt_segments=330
-2026-05-07 21:38:46 | INFO     | __main__ | shape_complete name=guitar-1 top90=0.011212 band90=0.003338 hausdorff=0.006495 degree2=1.000000 band_sign=0.992461 segments=336
-2026-05-07 21:38:46 | INFO     | __main__ | real_shape_benchmark_complete output_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/real_shape_benchmark shapes=5
+2026-05-07 21:59:15 | INFO     | __main__ | real_shape_benchmark_start config_path=configs/real_shape_benchmark.yaml
+2026-05-07 21:59:15 | INFO     | __main__ | data_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/data/real_shapes/json
+2026-05-07 21:59:15 | INFO     | __main__ | log_file=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/real_shape_benchmark/real_shapes.log
+2026-05-07 21:59:15 | INFO     | __main__ | shape_start name=Bone-1 points=(900, 2) gt_segments=428
+2026-05-07 21:59:23 | INFO     | __main__ | shape_complete name=Bone-1 top90=0.062755 band90=0.007621 hausdorff=0.008688 degree2=1.000000 band_sign=0.991672 segments=436
+2026-05-07 21:59:24 | INFO     | __main__ | shape_start name=Heart-1 points=(900, 2) gt_segments=460
+2026-05-07 21:59:32 | INFO     | __main__ | shape_complete name=Heart-1 top90=0.003180 band90=0.001706 hausdorff=0.011593 degree2=1.000000 band_sign=0.995973 segments=462
+2026-05-07 21:59:32 | INFO     | __main__ | shape_start name=hammer-1 points=(900, 2) gt_segments=356
+2026-05-07 21:59:39 | INFO     | __main__ | shape_complete name=hammer-1 top90=0.028192 band90=0.007171 hausdorff=0.010789 degree2=1.000000 band_sign=0.990701 segments=366
+2026-05-07 21:59:40 | INFO     | __main__ | shape_start name=car-01 points=(900, 2) gt_segments=348
+2026-05-07 21:59:46 | INFO     | __main__ | shape_complete name=car-01 top90=0.027202 band90=0.006628 hausdorff=0.006367 degree2=1.000000 band_sign=0.992175 segments=356
+2026-05-07 21:59:46 | INFO     | __main__ | shape_start name=guitar-1 points=(900, 2) gt_segments=330
+2026-05-07 21:59:58 | INFO     | __main__ | shape_complete name=guitar-1 top90=0.011212 band90=0.003338 hausdorff=0.006495 degree2=1.000000 band_sign=0.992461 segments=336
+2026-05-07 21:59:59 | INFO     | __main__ | real_shape_benchmark_complete output_dir=/mntdatalora/src/Implicit-Surface-Reconstruction/outputs/real_shape_benchmark shapes=5
